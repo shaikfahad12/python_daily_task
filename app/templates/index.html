@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skill Patashala | Career-focused learning</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="nav"><a class="brand" href="#">Skill <span>Patashala</span></a><nav><a href="#courses">Courses</a><a href="#webinars">Webinars</a><a href="#why">Why Us</a><a class="btn" href="#contact">Login</a></nav></header>
+  <main>
+    <section class="hero"><div><p class="eyebrow">E-learning platform for modern careers</p><h1>Learn practical skills that help you build a better career.</h1><p>Skill Patashala offers affordable, job-oriented courses in analytics, AI, Excel, Power BI, SQL, and Python with mentor support and hands-on projects.</p><div class="actions"><a class="btn primary" href="#courses">Explore Courses</a><a class="btn ghost" href="#webinars">Join Free Webinar</a></div><ul><li>Expert mentors</li><li>Updated curriculum</li><li>Dedicated support</li></ul></div><div class="hero-card"><strong>2.5M+</strong><span>Learners inspired</span><strong>100k+</strong><span>Premium members</span><strong>5000+</strong><span>Learning videos</span></div></section>
+    <section id="courses" class="section"><p class="eyebrow">Mastery Courses</p><h2>Choose your career track</h2><div class="grid">{% for course in courses %}<article class="card"><div class="badge">{{ course.tag }}</div><p>{{ course.level }} • {{ course.category }}</p><h3>{{ course.title }}</h3><ul><li>{{ course.duration }}</li><li>{{ course.lessons }} lessons</li><li>Mentor support</li></ul><div class="price"><s>₹{{ course.mrp }}</s><strong>₹{{ course.price }}</strong></div><a class="btn primary" href="/api/courses">Explore</a></article>{% endfor %}</div></section>
+    <section id="webinars" class="split"><div><p class="eyebrow">Live Webinars</p><h2>Want to learn live?</h2><p>Attend free sessions for roadmaps, case studies, tool updates, and career guidance.</p>{% for webinar in webinars %}<div class="webinar"><b>{{ webinar.title }}</b><span>{{ webinar.date }} • {{ webinar.seat }}</span></div>{% endfor %}</div><form id="contact" class="lead-form"><h3>Get notified</h3><input name="name" placeholder="Your name" required /><input name="email" type="email" placeholder="Email address" required /><select name="interest"><option>Data Analytics</option><option>Python</option><option>Power BI</option><option>Excel</option></select><button class="btn primary" type="submit">Submit</button><p id="formStatus"></p></form></section>
+    <section id="why" class="section muted"><p class="eyebrow">Why Skill Patashala?</p><h2>Built for outcomes, not just videos</h2><div class="features"><article><h3>Practical Skills</h3><p>Project-first lessons model real workplace problems.</p></article><article><h3>Learn Anywhere</h3><p>Responsive web experience for desktop and mobile.</p></article><article><h3>Career Support</h3><p>Guided paths, webinar follow-ups, and portfolio tips.</p></article><article><h3>Quality Focus</h3><p>Structured curriculum and measurable milestones.</p></article></div></section>
+  </main>
+  <footer>© 2026 Skill Patashala. Crafted for lifelong learners.</footer>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
